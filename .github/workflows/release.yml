@@ -9,6 +9,10 @@ on:
       - '*.sh'
       - 'wos.service'
 
+# Allow the workflow to push the rebuilt binary back to the repo.
+permissions:
+  contents: write
+
 jobs:
   build:
     name: Build linux/amd64

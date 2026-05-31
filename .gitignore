@@ -1,0 +1,15 @@
+# config.yaml is intentionally excluded — personal employee data.
+# The template lives in config.template.yaml.
+config.yaml
+
+# Built binary (managed by CI — see .github/workflows/release.yml)
+bin/
+
+# Frontend build artefacts
+web/out/
+web/.next/
+web/node_modules/
+
+# Local binary builds
+wos
+wos-*

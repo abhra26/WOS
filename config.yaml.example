@@ -1,0 +1,5 @@
+employee:
+  name:    "Alice Chan"
+  email:   "alice@company.com"
+  joined:  "2024-03-01"   # format: YYYY-MM-DD
+  manager: "Bob Smith"    # reporting manager full name

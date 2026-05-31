@@ -1,0 +1,51 @@
+name: Build Linux Binary
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - 'config.template.yaml'
+      - '*.sh'
+      - 'wos.service'
+
+jobs:
+  build:
+    name: Build linux/amd64
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.21'
+          cache: true
+
+      - name: Build frontend
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Build binary
+        run: |
+          mkdir -p bin
+          GOOS=linux GOARCH=amd64 \
+            go build -ldflags="-s -w" -o bin/wos .
+
+      - name: Commit binary
+        run: |
+          git config user.name  "WOS CI"
+          git config user.email "ci@users.noreply.github.com"
+          git add -f bin/wos
+          if git diff --cached --quiet; then
+            echo "Binary unchanged — nothing to commit."
+          else
+            git commit -m "ci: update linux/amd64 binary [skip ci]"
+            git push
+          fi

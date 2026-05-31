@@ -1,0 +1,45 @@
+# ═══════════════════════════════════════════════════════════════
+#  WOS — Work Operating System  ·  Employee Configuration
+#
+#  SETUP INSTRUCTIONS:
+#    Run ./install.sh — it will ask for your details and
+#    create this file automatically at ~/.wos/config.yaml
+#
+#  If you prefer to fill it in manually:
+#    1. Copy this file to ~/.wos/config.yaml
+#    2. Replace the placeholder values below with your details
+#    3. Run ./install.sh
+# ═══════════════════════════════════════════════════════════════
+
+employee:
+  name:    "Your Full Name"
+  email:   "your.email@company.com"
+  manager: "Your Manager Name"
+  joined:  "YYYY-MM-DD"
+
+# ═══════════════════════════════════════════════════════════════
+#  DO NOT EDIT BELOW THIS LINE
+#  Leave policy is configured by your company.
+#  Editing these values will cause incorrect leave balance
+#  calculations. Contact HR if you believe there is an error.
+# ═══════════════════════════════════════════════════════════════
+
+leave_policy:
+  earned_leave:
+    annual_days:              15
+    monthly_rate:             1.25
+    carry_forward:            false
+    advance_notice_days:      15
+    cert_required_after_days: 0
+  casual_leave:
+    annual_days:              6
+    monthly_rate:             0.5
+    carry_forward:            false
+    advance_notice_days:      0
+    cert_required_after_days: 0
+  sick_leave:
+    annual_days:              6
+    monthly_rate:             0.5
+    carry_forward:            false
+    advance_notice_days:      0
+    cert_required_after_days: 2

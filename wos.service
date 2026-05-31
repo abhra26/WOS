@@ -1,0 +1,17 @@
+[Unit]
+Description=WOS Work Operating System
+Documentation=https://github.com/your-company/wos
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/wos
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=wos
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --bg:       #09090f;
+  --surface:  #111118;
+  --surface2: #16161f;
+  --border:   #1f1f2e;
+  --border2:  #2a2a3a;
+  --accent:   #6366f1;
+  --accent-h: #818cf8;
+  --text:     #f1f0ff;
+  --text-2:   #a1a0b8;
+  --text-3:   #5a5975;
+  --success:  #34d399;
+  --warning:  #fbbf24;
+  --danger:   #f87171;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-3);
+}
+
+/* Date/time input color fix */
+input[type="date"],
+input[type="time"] {
+  color-scheme: dark;
+}
+
+/* Transition defaults */
+.transition {
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
